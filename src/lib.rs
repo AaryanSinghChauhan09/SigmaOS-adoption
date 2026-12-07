@@ -6,7 +6,7 @@
 use std::collections::HashMap;
 
 /// Technology category
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum TechnologyCategory {
     /// Programming language
     ProgrammingLanguage,
@@ -27,7 +27,7 @@ pub enum TechnologyCategory {
 }
 
 /// Adoption stage
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum AdoptionStage {
     /// Early adopters
     EarlyAdopters,
@@ -42,7 +42,7 @@ pub enum AdoptionStage {
 }
 
 /// Technology adoption record
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct TechnologyAdoption {
     /// Technology name
     pub name: String,
@@ -71,7 +71,7 @@ pub struct TechnologyAdoption {
 }
 
 /// User adoption profile
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct UserAdoptionProfile {
     /// User ID
     pub user_id: String,
@@ -90,7 +90,7 @@ pub struct UserAdoptionProfile {
 }
 
 /// Organization adoption profile
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct OrganizationAdoptionProfile {
     /// Organization ID
     pub org_id: String,
@@ -111,7 +111,7 @@ pub struct OrganizationAdoptionProfile {
 }
 
 /// Adoption metric
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct AdoptionMetric {
     /// Metric name
     pub name: String,
@@ -126,7 +126,7 @@ pub struct AdoptionMetric {
 }
 
 /// Metric type
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum MetricType {
     /// Percentage
     Percentage,
@@ -139,7 +139,7 @@ pub enum MetricType {
 }
 
 /// Adoption tracker
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct AdoptionTracker {
     /// Technology adoptions
     pub technologies: HashMap<String, TechnologyAdoption>,
@@ -154,7 +154,7 @@ pub struct AdoptionTracker {
 }
 
 /// Adoption statistics
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct AdoptionStatistics {
     /// Total technologies
     pub total_technologies: u64,
@@ -318,12 +318,15 @@ impl AdoptionTracker {
                 .as_secs();
 
             // Update stage based on percentage
-            tech.stage = match adoption_percentage {
-                p if p < 16.0 => AdoptionStage::EarlyAdopters,
-                p if p < 50.0 => AdoptionStage::EarlyMajority,
-                p if p < 84.0 => AdoptionStage::LateMajority,
-                p if p < 100.0 => AdoptionStage::Laggards,
-                _ => AdoptionStage::NotAdopted,
+            tech.stage = if adoption_percentage <= 0.0 {
+                AdoptionStage::NotAdopted
+            } else {
+                match adoption_percentage {
+                    p if p < 16.0 => AdoptionStage::EarlyAdopters,
+                    p if p < 50.0 => AdoptionStage::EarlyMajority,
+                    p if p < 84.0 => AdoptionStage::LateMajority,
+                    _ => AdoptionStage::Laggards,
+                }
             };
 
             self.update_statistics();
@@ -479,10 +482,27 @@ impl AdoptionTracker {
         self.metrics = export.metrics;
         self.update_statistics();
     }
+
+    /// Persist tracker state as JSON.
+    pub fn save_to(&self, path: &std::path::Path) -> anyhow::Result<()> {
+        let json = serde_json::to_string_pretty(&self.export_data())?;
+        std::fs::write(path, json)?;
+        Ok(())
+    }
+
+    /// Load tracker state from JSON written by `save_to`.
+    pub fn load_from(&mut self, path: &std::path::Path) -> anyhow::Result<bool> {
+        if !path.exists() {
+            return Ok(false);
+        }
+        let export: AdoptionExport = serde_json::from_str(&std::fs::read_to_string(path)?)?;
+        self.import_data(export);
+        Ok(true)
+    }
 }
 
 /// Adoption export data
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct AdoptionExport {
     /// Technologies
     pub technologies: Vec<TechnologyAdoption>,
