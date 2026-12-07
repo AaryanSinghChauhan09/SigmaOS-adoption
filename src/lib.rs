@@ -139,7 +139,7 @@ pub enum MetricType {
 }
 
 /// Adoption tracker
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct AdoptionTracker {
     /// Technology adoptions
     pub technologies: HashMap<String, TechnologyAdoption>,
@@ -168,18 +168,6 @@ pub struct AdoptionStatistics {
     pub total_adoption_score: f64,
     /// Last updated
     pub last_updated: u64,
-}
-
-impl Default for AdoptionTracker {
-    fn default() -> Self {
-        Self {
-            technologies: HashMap::new(),
-            user_profiles: HashMap::new(),
-            org_profiles: HashMap::new(),
-            metrics: Vec::new(),
-            stats: AdoptionStatistics::default(),
-        }
-    }
 }
 
 impl AdoptionTracker {
@@ -396,7 +384,7 @@ impl AdoptionTracker {
     /// Get latest metrics
     pub fn get_latest_metrics(&self, limit: usize) -> Vec<&AdoptionMetric> {
         let mut metrics: Vec<&AdoptionMetric> = self.metrics.iter().collect();
-        metrics.sort_by(|a, b| b.timestamp.cmp(&a.timestamp));
+        metrics.sort_by_key(|a| std::cmp::Reverse(a.timestamp));
         metrics.truncate(limit);
         metrics
     }
@@ -512,7 +500,7 @@ mod tests {
 
     #[test]
     fn test_technology_category() {
-        let categories = vec![
+        let categories = [
             TechnologyCategory::ProgrammingLanguage,
             TechnologyCategory::Framework,
             TechnologyCategory::Library,
@@ -527,7 +515,7 @@ mod tests {
 
     #[test]
     fn test_adoption_stage() {
-        let stages = vec![
+        let stages = [
             AdoptionStage::EarlyAdopters,
             AdoptionStage::EarlyMajority,
             AdoptionStage::LateMajority,
