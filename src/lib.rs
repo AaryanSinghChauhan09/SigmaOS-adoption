@@ -241,7 +241,7 @@ impl AdoptionTracker {
                 first_adopted: 1609459200, // 2021-01-01
                 last_updated: std::time::SystemTime::now()
                     .duration_since(std::time::UNIX_EPOCH)
-                    .unwrap()
+                    .unwrap_or_default()
                     .as_secs(),
                 description: format!("{} technology", name),
                 website: format!("https://{}.com", name.to_lowercase().replace(' ', "")),
@@ -314,7 +314,7 @@ impl AdoptionTracker {
             tech.organization_count = org_count;
             tech.last_updated = std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
+                .unwrap_or_default()
                 .as_secs();
 
             // Update stage based on percentage
@@ -446,7 +446,7 @@ impl AdoptionTracker {
         self.stats.total_adoption_score = self.calculate_adoption_score();
         self.stats.last_updated = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
-            .unwrap()
+            .unwrap_or_default()
             .as_secs();
     }
 
