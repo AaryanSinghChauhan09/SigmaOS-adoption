@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! sigmaos-adoption — technology adoption tracking CLI.
 //!
 //! Usage:

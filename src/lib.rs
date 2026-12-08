@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-adoption — comprehensive adoption tracking component.
 //!
 //! Provides technology adoption tracking for monitoring feature usage,
