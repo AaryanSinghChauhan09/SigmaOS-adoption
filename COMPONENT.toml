@@ -3,7 +3,7 @@ name = "SigmaOS-adoption"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "GitHub description is a placeholder; component scope remains unclassified."
+description = "Provides technology adoption tracking for monitoring feature usage, user adoption metrics, and technology lifecycle management."
 upstream = []
 
 [contract]
