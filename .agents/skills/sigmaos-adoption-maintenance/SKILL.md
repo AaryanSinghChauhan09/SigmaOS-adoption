@@ -1,6 +1,6 @@
 ---
 name: sigmaos-adoption-maintenance
-description: Maintain SigmaOS-adoption (system): Provides technology adoption tracking for monitoring feature usage, user adoption metrics, and technology lifecycle management.
+description: "Maintain SigmaOS-adoption (system): Provides technology adoption tracking for monitoring feature usage, user adoption metrics, and technology lifecycle management."
 ---
 
 # SigmaOS-adoption Maintenance & Parity Skill
