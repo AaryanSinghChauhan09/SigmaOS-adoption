@@ -1,6 +1,6 @@
 # SigmaOS-adoption
 
-GitHub description is a placeholder; component scope remains unclassified.
+Provides technology adoption tracking for monitoring feature usage, user adoption metrics, and technology lifecycle management.
 
 ## Overview
 
