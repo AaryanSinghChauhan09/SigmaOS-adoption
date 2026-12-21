@@ -4,7 +4,7 @@ Provides technology adoption tracking for monitoring feature usage, user adoptio
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-adoption`
 - **Maturity:** Implemented
 - **Language:** rust
 
