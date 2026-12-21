@@ -7,7 +7,7 @@ description = "Provides technology adoption tracking for monitoring feature usag
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-adoption"]
 depends_on = []
 
 [maturity]
