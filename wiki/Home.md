@@ -4,7 +4,7 @@ Provides technology adoption tracking for monitoring feature usage, user adoptio
 
 ## Overview
 
-`SigmaOS-adoption` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-adoption` — Provides technology adoption tracking for monitoring feature usage, user adoption metrics, and technology lifecycle management. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
